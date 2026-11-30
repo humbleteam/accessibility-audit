@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.16.0] - 2026-11-30
+
+- New SKILL.md edge case for a cookie banner, chat widget or other overlay covering part of the screen: criteria for the covered region go under "Not verifiable from this input" with the overlay named, and the overlay itself is audited.
+
 ## [1.15.0] - 2026-11-25
 
 - New FAQ answer on checking contrast for text over a photo, gradient or video: no single ratio, filed as a P1 for indeterminate contrast, closed by testing the worst-case region or adding a solid scrim. Matches the existing SKILL.md edge case.
