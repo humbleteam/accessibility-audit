@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.17.0] - 2026-12-05
+
+- New bullet in `references/wcag22-checklist.md` under "Reading this table": the grades assume the screen is in view. Under a cookie banner, chat widget or other overlay, rows the covered region would decide go under "Not verifiable from this input" for that region with the overlay named, even `Yes` rows such as 1.4.3 and 2.5.8; the overlay's own text, buttons and contrast are graded like the rest of the screen. Reference form of the 1.16.0 edge case; no row changes grade, so the 5 + 7 + 6 count stands.
+
 ## [1.16.0] - 2026-11-30
 
 - New SKILL.md edge case for a cookie banner, chat widget or other overlay covering part of the screen: criteria for the covered region go under "Not verifiable from this input" with the overlay named, and the overlay itself is audited.
