@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.18.0] - 2026-12-10
+
+- The SKILL.md edge case for styled markup said to treat contrast and target size as not verifiable whenever a snippet had inline styles, which contradicted Step 3: a literal inline color is exactly the resolvable value that moves a computed-value criterion out of the ledger. The case now turns on whether the value is a literal in the input. Inline literals are measured; an undefined `var()`, a class name, `currentColor` or `inherit` from an ancestor outside the snippet, and `calc()` over those are not verifiable for that pair or control. A `var()` fallback is not the computed value, since a stylesheet that did not arrive may define the property, and a literal text color over a background the snippet never sets is half a pair.
+
 ## [1.17.0] - 2026-12-05
 
 - New bullet in `references/wcag22-checklist.md` under "Reading this table": the grades assume the screen is in view. Under a cookie banner, chat widget or other overlay, rows the covered region would decide go under "Not verifiable from this input" for that region with the overlay named, even `Yes` rows such as 1.4.3 and 2.5.8; the overlay's own text, buttons and contrast are graded like the rest of the screen. Reference form of the 1.16.0 edge case; no row changes grade, so the 5 + 7 + 6 count stands.
