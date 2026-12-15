@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.19.0] - 2026-12-15
+
+- New FAQ answer on checking contrast from HTML with inline styles: literal colors in the snippet are measured; an undefined `var()`, a class name, `currentColor` or `inherit` from outside the snippet, a `var()` fallback, and a text color with no background in the snippet stay not verifiable; target size follows the same rule. README form of the 1.18.0 edge case in SKILL.md.
+- The FAQ question on text over a photo or gradient was missing its blank line, so it rendered inside the previous answer. Separated.
+
 ## [1.18.0] - 2026-12-10
 
 - The SKILL.md edge case for styled markup said to treat contrast and target size as not verifiable whenever a snippet had inline styles, which contradicted Step 3: a literal inline color is exactly the resolvable value that moves a computed-value criterion out of the ledger. The case now turns on whether the value is a literal in the input. Inline literals are measured; an undefined `var()`, a class name, `currentColor` or `inherit` from an ancestor outside the snippet, and `calc()` over those are not verifiable for that pair or control. A `var()` fallback is not the computed value, since a stylesheet that did not arrive may define the property, and a literal text color over a background the snippet never sets is half a pair.

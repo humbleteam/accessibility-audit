@@ -227,6 +227,10 @@ Only as far as the fetch reaches. A client-rendered app answers a fetch with a n
 
 **Does this replace a legal ADA or Section 508 audit?**
 No. It's an expert-review pass grounded in WCAG 2.2, not a legal compliance certification. Legal compliance audits typically require testing with assistive-technology users and a documented methodology beyond one review pass.
+
+**Can it check contrast from HTML with inline styles?**
+Yes, when both colors are literal values in what you pasted. `style="color:#767676; background:#FFFFFF"` is a pair the skill can measure, so 1.4.3 gets a verdict from the code the same way it would from a screenshot. A `var(--brand)` whose definition you did not paste, a class name, or a `currentColor` or `inherit` that points at a parent outside the snippet gives no value to measure, so that pair goes under "Not verifiable from this input" instead of a guessed ratio. A `var()` fallback such as `var(--brand, #767676)` does not count either: the browser uses the fallback only when the custom property is undefined, and the stylesheet you did not paste may define it. A text color over a background the snippet never sets is half a pair and stays in the ledger too. Target size follows the same rule: a literal width and height are measured, a class name is not. Paste the stylesheet or the custom-property definitions, or add a screenshot, and those pairs can be measured.
+
 **How do I check contrast for text over a photo or gradient?**
 Not with one ratio. Text over an image, gradient or video sits on many background colors at once, so a single measurement only describes the pixel it was taken from. The skill files this as a P1 for indeterminate contrast instead of estimating a pass, and the fix line says how to close it: test the text color against the worst-case region behind it, the lightest area under light text or the darkest under dark text. A solid scrim or overlay behind the text turns it back into one background with one measurable ratio.
 
