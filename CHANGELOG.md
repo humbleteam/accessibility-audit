@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.20.0] - 2026-12-20
+
+- New SKILL.md edge case for a modal dialog that keeps Tab inside it: containment is not a keyboard trap. W3C's Understanding document for SC 2.1.2 names a modal dialog as content that may restrict focus, and the WAI-ARIA Authoring Practices dialog pattern wraps Tab and closes on Escape. The question is whether a keyboard exit exists: Escape handled, or a focusable close or cancel control inside the Tab cycle, puts 2.1.2 on the scope line with the exit named. A loop with neither is a P0 trap (commonly a `<div>` close with no `tabindex`, which also fails 2.1.1 and 4.1.2, or a close button the loop skips). An Escape handler in a script that did not arrive keeps 2.1.2 in the ledger. Focus return on close is SC 2.4.3, outside the 18, and never a 2.1.2 finding.
+
 ## [1.19.0] - 2026-12-15
 
 - New FAQ answer on checking contrast from HTML with inline styles: literal colors in the snippet are measured; an undefined `var()`, a class name, `currentColor` or `inherit` from outside the snippet, a `var()` fallback, and a text color with no background in the snippet stay not verifiable; target size follows the same rule. README form of the 1.18.0 edge case in SKILL.md.
