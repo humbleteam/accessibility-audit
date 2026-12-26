@@ -234,6 +234,9 @@ Yes, when both colors are literal values in what you pasted. `style="color:#7676
 **How do I check contrast for text over a photo or gradient?**
 Not with one ratio. Text over an image, gradient or video sits on many background colors at once, so a single measurement only describes the pixel it was taken from. The skill files this as a P1 for indeterminate contrast instead of estimating a pass, and the fix line says how to close it: test the text color against the worst-case region behind it, the lightest area under light text or the darkest under dark text. A solid scrim or overlay behind the text turns it back into one background with one measurable ratio.
 
+**Is a modal dialog that keeps Tab inside it a keyboard trap?**
+Not by itself. SC 2.1.2 asks that you can move focus away with the keyboard, and W3C's own guidance for that criterion names a modal dialog as content that may hold focus while it is open. The WAI-ARIA dialog pattern wraps Tab from the last control back to the first and closes on Escape. So the skill does not ask whether Tab cycles; it asks whether there is a keyboard way out. Escape handled on the dialog, or a close or cancel control inside the Tab cycle that is a real `<button>` or otherwise focusable, clears 2.1.2, and the scope line names the exit it found. A loop with neither is a P0 trap. The usual cause is a close icon built as a `<div>` with a click handler and no `tabindex`, which also fails 2.1.1 and 4.1.2, or a real close button that the loop skips. If the Escape handler would be in a script you did not paste, the exit is unproven and 2.1.2 stays under "Not verifiable from this input". A screenshot cannot settle it either way. Where focus lands after the dialog closes is SC 2.4.3, which is outside the 18 criteria this skill counts, so it can come up in prose but never as a 2.1.2 finding.
+
 ## Related skills
 
 Part of a 10-skill open-source kit for design teams by Humbleteam.
