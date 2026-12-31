@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.22.0] - 2026-12-31
+
+- New bullet in `references/wcag22-checklist.md` under "Reading this table": a focus loop is not what 2.1.2 grades. A modal dialog that keeps Tab inside it is answered by its keyboard exit: Escape handled, or a focusable close or cancel control inside the Tab cycle, clears 2.1.2 with the exit on the scope line; a loop with neither is a P0 trap; an exit in a script that did not arrive keeps 2.1.2 not verifiable; focus return is SC 2.4.3, never a 2.1.2 finding or on the scope line. Reference form of the 1.20.0 edge case; the row keeps its `No` grade, so the 5 + 7 + 6 count stands.
+
 ## [1.21.0] - 2026-12-26
 
 - New FAQ answer on whether a modal dialog that keeps Tab inside it is a keyboard trap: not by itself. SC 2.1.2 asks for a keyboard way out, and W3C's guidance for it names a modal dialog as content that may hold focus. Escape handled, or a focusable close or cancel control inside the Tab cycle, clears 2.1.2 with the exit named on the scope line. A loop with neither is a P0 trap (a `<div>` close with no `tabindex`, also 2.1.1 and 4.1.2, or a close button the loop skips). An Escape handler in a script that was not pasted keeps 2.1.2 not verifiable; focus return is SC 2.4.3, outside the 18. README form of the 1.20.0 edge case in SKILL.md.
